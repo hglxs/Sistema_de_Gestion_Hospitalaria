@@ -8,14 +8,14 @@ import list.DoubleLinkedList;
 // import <arbol_binario> --> SIN CLASE 
 
 public class Hospital {
-    // === ATRIBUTOS ===
+    // ===== ATRIBUTOS =====
     private Scanner sc = new Scanner(System.in);
     private Queue<Paciente> queueHospital;
     private Stack<Paciente> stackHospital;
     private QueuePriority<Paciente, Integer> queuePriorityHospital;
     private DoubleLinkedList<Paciente> doubleListHospital;
 
-    // === CONSTRUCTOR ===
+    // ===== CONSTRUCTOR =====
     public Hospital(){
         queueHospital = new Queue<Paciente>();
         stackHospital = new Stack<Paciente>();
@@ -23,8 +23,11 @@ public class Hospital {
         doubleListHospital = new DoubleLinkedList<Paciente>();
     }
 
-    // === MÉTODOS DE ACCIÓN ===
-    // >>> Registrar paciente: recibe nombre, edad, 
+    // ====================================================
+    //              MÉTODOS DE ACCIÓN
+    // ====================================================
+
+    // >>> Registrar paciente: recibe nombre, edad, motivo de consulta, prioridad del paciente
     public void registrarPaciente(){
         IO.println("\n===== REGISTRO DE PACIENTE =====\n");
         IO.print("\nIngresa el nombre del paciente: ");

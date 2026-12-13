@@ -78,6 +78,6 @@ public class Paciente {
     // === TO STRING ===
     @Override
     public String toString(){
-        return "NOMBRE DEL PACIENTE: " + nombre + "\nEDAD: " + edad + "\nIDENTIFICADOR: " + identificador + "\nMOTIVO DE CONSULTA: " + motivo + "\nESPECIALIDAD: " + especialidad;
+        return "NOMBRE DEL PACIENTE: " + nombre + "\nEDAD: " + edad + " AÑOS\nIDENTIFICADOR: " + identificador + "\nMOTIVO DE CONSULTA: " + motivo + "\nESPECIALIDAD: " + especialidad + "\nPRIORIDAD: " + prioridad;
     }
 }
