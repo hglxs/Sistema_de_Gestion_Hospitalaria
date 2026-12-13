@@ -1,24 +1,39 @@
 package tree;
 import exceptions.UdelpException;
 import nodos.NodoBinary;
-import java.util.Scanner;
 
 public class BinarySearchTree<T extends Comparable<T>> {
-    // === ATRIBUTOS ===
+    // ===== ATRIBUTOS =====
     private NodoBinary<T> raiz;
     private int size;
 
-    // === CONSTRUCTOR ===
+    // ===== CONSTRUCTOR =====
+    public BinarySearchTree(){
+        this.raiz = null;
+        this.size = 0;
+    }
     
-    // === MÉTODOS DE ACCIÓN ===
-    // >>> Empty: determina si el árbol se encuentra vacío o no
+    // ====================================================
+    //              MÉTODOS DE ACCIÓN 
+    // ====================================================
+
+    // >>> Empty: determinar si el árbol se encuentra vacío o no
     public boolean isEmpty(){
         return size == 0;
     }
 
-    // >>> Size: retorna el tamaño del árbol
+    // >>> Size: retornar el tamaño del árbol
     public int size(){
         return size;
+    }
+
+    // >>> Raiz: retornar el dato de la raíz del árbol
+    public T raiz(){
+        if(isEmpty()){
+            throw new UdelpException("[ NULL ]");
+        } else {
+            return raiz.getDato();
+        }
     }
 
     // >>> Add(T dato): agregar el dato al árbol dependiendo de cuatro condiciones:
@@ -28,24 +43,19 @@ public class BinarySearchTree<T extends Comparable<T>> {
     //      • Caso 4. Si el 'dato' ya existe en el árbol, entonces se ignora y se muestra un mensaje
     public void add(T dato){
         // -- Primer caso --
-        if(raiz == null){
-            raiz.setDato(dato);
-            size++;
-            return;
+        if(dato == null){
+            throw new UdelpException("[<< EL DATO INGRESADO NO PUEDE SER NULO >>]");
         }
 
-        // Crear 'nuevoNodo' para determinar dónde se debe posicionar
-        NodoBinary<T> newNodo = new NodoBinary<T>(dato);
-
         // -- Recorrer el árbol para cumplir con alguno de los cuatro casos --
-        addRecursivo(raiz, dato);
+        raiz = addRecursivo(raiz, dato);
     }
 
     // >>> Existe(T dato): determinar si 'dato' forma parte del árbol o no
     public boolean existe(T dato){
         // -- Determinar que no se encuentre vacío el árbol --
         if(isEmpty()){
-            System.err.println("\n[EL ÁRBOL SE ENCUENTRA VACÍO]");
+            System.err.println("[ERROR]... EL ÁRBOL SE ENCUENTRA VACÍO...");
             return false;
         }
 
@@ -53,7 +63,109 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return existeRecursivo(raiz, dato);
     }
 
-    // === MÉTODOS AUXILIARES ===
+    // >>> Remove(T dato): buscar 'dato' dentro del árbol y removerlo
+    public void remove(T dato){
+        // Determinar si el árbol está vacío o no
+        if(dato == null){
+            throw new UdelpException("[<< EL DATO INGRESADO NO PUEDE SER NULO >>]");
+        }
+
+        // -- Recorrer el árbol para determinar si existe 'dato' y eliminarlo --
+        raiz = removeRecursivo(raiz, dato);
+    }
+
+    // >>> Minimo(): retornar el valor mínimo de todo el árbol
+    public T min(){
+        // Determinar que el árbol NO se encuentre vacío
+        if(!isEmpty()){
+            T min = minRecursivo(raiz);
+            return min;
+
+        // Lanzar 'exception' en caso de estar vacío
+        } else {
+            throw new UdelpException("[ERROR]... EL ÁRBOL SE ENCUENTRA VACÍO...");
+        }
+    }
+
+    // >>> Máximo(): retorna el valor máximo de todo el árbol
+    public T max(){
+        // Determinar que el árbol NO se encuentre vacío
+        if(!isEmpty()){
+            T max = maxRecursivo(raiz);
+            return max;
+
+        // Lanzar 'exception' en caso de estar vacío
+        } else {
+            throw new UdelpException("[ERROR]... EL ÁRBOL SE ENCUENTRA VACÍO...");
+        }
+    }
+
+    // >>> Altura(): retorna la altura del árbol
+    public int altura(){
+        // Determinar y retornar 'altura'
+        int altura = alturaRecursivo(raiz);
+        return altura;
+    }
+
+    // >>> To String(): imprimir el árbol usando el ordenamiento 'inOrder()'
+    @Override
+    public String toString(){
+        return inOrder();
+    }
+
+    // ====================================================
+    //              MÉTODOS DE ORDENAMIENTO
+    // ====================================================
+
+    // >>> In-Order(): retornar una cadena de texto con los elementos ordenados de menor a mayor (izquierda --> raíz --> derecha)
+    public String inOrder(){
+        // Determinar si el árbol se encuentra vacío
+        if(isEmpty()){
+            return "[ ]";
+
+        // Instanciar 'sb' como "StringBuilder" y llamar al método recursivo correspondiente
+        } else {
+            StringBuilder sb = new StringBuilder();
+            inOrderRecursivo(raiz, sb);
+
+            return "[ " + sb.toString().trim() + " ]";
+        }
+    }
+
+    // >>> Pre-Order(): retornar una cadena de texto con la jerarquía desde arriba (raíz --> izquierda --> derecha)
+    public String preOrder(){
+        // Determinar si el árbol se encuentra vacío
+        if(isEmpty()){
+            return "[ ]";
+            
+        // Instanciar 'sb' como "StringBuilder" y llamar al método recursivo correspondiente
+        } else {
+            StringBuilder sb = new StringBuilder();
+            preOrderRecursivo(raiz, sb);
+
+            return "[ " + sb.toString().trim() + " ]";
+        }
+    }
+
+    // >>> Post-Order(): retornar una cadena de texto con los elementos ordenados desde los 'hijos' hasta la 'raíz' (izquierda --> derecha --> raíz)
+    public String postOrder(){
+        // Determinar si el árbol se encuentra vacío
+        if(isEmpty()){
+            return "[ ]";
+
+        // Instanciar 'sb' como "StringBuilder" y llamar al método recursivo correspondiente
+        } else {
+            StringBuilder sb = new StringBuilder();
+            postOrderRecursivo(raiz, sb);
+
+            return "[ " + sb.toString().trim() + " ]";
+        }
+    }
+
+    // ====================================================
+    //              MÉTODOS AUXILIARES 
+    // ====================================================
+
     // >>> Recursividad 'add': determinar si el 'nuevoNodo' debe agregarse por la izquierda o por la derecha. 
     //  [NOTA]: El tamaño del árbol sólo crece si 'dato' no forma parte del árbol
     private NodoBinary<T> addRecursivo(NodoBinary<T> actual, T dato){
@@ -76,7 +188,7 @@ public class BinarySearchTree<T extends Comparable<T>> {
 
         // -- Caso 3: si 'dato' es igual que 'actual' --> el dato ya forma parte del árbol y se ignora --
         } else {
-            System.err.println("\n[EL DATO INGRESADO YA FORMA PARTE DEL ÁRBOL]");
+            System.err.println("[EL DATO INGRESADO YA FORMA PARTE DEL ÁRBOL]");
         }
 
         return actual;
@@ -85,27 +197,175 @@ public class BinarySearchTree<T extends Comparable<T>> {
     // >>> Recursividad 'existe': determinar si 'dato' se encuentra en el árbol
     private boolean existeRecursivo(NodoBinary<T> actual, T dato){
         // -- Caso base --
-        if(dato.compareTo(actual.getDato()) == 0){
-            System.err.println("\n[EL DATO SE ENCONTRÓ EN EL ÁRBOL]");
-            return true;
+        if(actual == null){
+            return false;
         }
 
-        if(actual.getDato() == dato){
+        // Almacenar la comparación
+        int comparacion = dato.compareTo(actual.getDato());
+
+        // -- Caso 1: 'dato' coincide con 'actual'
+        if(comparacion == 0){
             return true;
-        
-        // -- Caso 1: 'dato' es mayor que 'actual' --> recorrer por la derecha --
-        } else if(dato.compareTo(actual.getDato()) > 0){
+
+        // -- Caso 2: 'dato' es mayor que 'actual' --> recorre por la derecha --
+        } else if(comparacion > 0){
             NodoBinary<T> derecha = actual.getEnlaceDerecha();
             return existeRecursivo(derecha, dato);
 
-        // -- Caso 2: 'dato' es menor que 'actual' --> recorre por la izquierda --
-        } else if(dato.compareTo(actual.getDato()) < 0){
+        // -- Caso 3: 'dato' es menor que 'actual' --> recorre por la izquierda --
+        } else {
             NodoBinary<T> izquierda = actual.getEnlaceIzquierda();
             return existeRecursivo(izquierda, dato);
+        }
+    }
 
-        // -- Caso 3: 'dato' no existe dentro del árbol binario
+    // >>> Recursividad 'remove': buscar en el árbol 'dato', removerlo y reacomodar su estructura
+    private NodoBinary<T> removeRecursivo(NodoBinary<T> actual, T dato){
+        // -- Caso base --
+        if(actual == null){
+            return null;
+
+        // -- Caso recursivo --
         } else {
-            return false;
+            // Almacenar la comparación
+            int comparacion = dato.compareTo(actual.getDato());
+
+            // -- Caso 1: recorrido por la derecha (mayor) --
+            if(comparacion > 0){
+                NodoBinary<T> derecha = actual.getEnlaceDerecha();
+                actual.setEnlaceDerecha(removeRecursivo(derecha, dato));
+
+            // -- Caso 2: recorrido por la izquierda (menor) --
+            } else if(comparacion < 0){
+                NodoBinary<T> izquierda = actual.getEnlaceIzquierda();
+                actual.setEnlaceIzquierda(removeRecursivo(izquierda, dato));
+
+            // -- Caso 3: 'dato' encontrado en el árbol. Determinar tres casos posibles --
+            //      • Sin hijos: ambos enlaces son 'null'
+            //      • Un hijo: determinar si se encuentra del lado 'derecho' o 'izquierdo'
+            //      • Dos hijos: 
+            } else {
+                // • Sin hijos
+                if(actual.getEnlaceDerecha() == null && actual.getEnlaceIzquierda() == null){
+                    size--;
+                    return null; 
+
+                // • Hijo 'izquierdo'
+                } else if(actual.getEnlaceDerecha() == null){
+                    size--;
+                    return actual.getEnlaceIzquierda();
+
+                // • Hijo 'derecho'
+                } else if(actual.getEnlaceIzquierda() == null){
+                    size--;
+                    return actual.getEnlaceDerecha();
+
+                // • Dos hijos
+                } else {
+                    T sucesor = minRecursivo(actual.getEnlaceDerecha());
+                    actual.setDato(sucesor);
+                    actual.setEnlaceDerecha(removeRecursivo(actual.getEnlaceDerecha(), sucesor));
+                }
+            }
+
+            return actual;
+        }
+    }
+
+    // >>> Recursividad 'min': buscar el valor mínimo dentro del árbol
+    private T minRecursivo(NodoBinary<T> actual){
+        // Almacenar nodo por la izquierda
+        NodoBinary<T> izquierda = actual.getEnlaceIzquierda();
+
+        // -- Caso base --
+        if(izquierda == null){
+            return actual.getDato();
+
+        // -- Caso recursivo --
+        } else {
+            return minRecursivo(izquierda);
+        }
+        
+    }
+
+    // >>> Recursividad 'max': buscar el valor máximo dentro del árbol
+    private T maxRecursivo(NodoBinary<T> actual){
+        // Almacenar nodo por la derecha
+        NodoBinary<T> derecha = actual.getEnlaceDerecha();
+
+        // -- Caso base --
+        if(derecha == null){
+            return actual.getDato();
+
+        // -- Caso recursivo --
+        } else {
+            return maxRecursivo(derecha);
+        }
+    }
+    
+    // >>> Recursividad 'altura': buscar el nodo más 'profundo' del árbol
+    private int alturaRecursivo(NodoBinary<T> actual){
+        // -- Caso base --
+        if(actual == null){
+            return 0;
+
+        // -- Caso recursivo --
+        } else {
+            // • Recorrer nodo 'izquierdo'
+            int izquierda = alturaRecursivo(actual.getEnlaceIzquierda());
+            
+            // • Recorrer nodo 'derecho'
+            int derecha = alturaRecursivo(actual.getEnlaceDerecha());
+
+            // • Comparar ambos nodos y determinar el valor de retorno
+            if(izquierda > derecha){
+                return izquierda + 1;
+            } else {
+                return derecha + 1;
+            }
+        }
+    }
+
+    // >>> Recursividad 'inOrder': recorrer árbol de la forma 'izquierda' --> 'raíz' --> 'derecha'
+    private void inOrderRecursivo(NodoBinary<T> actual, StringBuilder sb){
+        // -- Caso base --
+        if(actual == null){
+            return;
+
+        // -- Caso recursivo --
+        } else {
+            inOrderRecursivo(actual.getEnlaceIzquierda(), sb);
+            sb.append(actual.getDato()).append(" ");
+            inOrderRecursivo(actual.getEnlaceDerecha(), sb);
+        }
+    }
+
+    // >>> Recursividad 'preOrder': recorrer árbol de la forma 'raíz' --> 'izquierda' --> 'derecha'
+    private void preOrderRecursivo(NodoBinary<T> actual, StringBuilder sb){
+        // -- Caso base --
+        if(actual == null){
+            return;
+
+        // -- Caso recursivo --
+        } else {
+            sb.append(actual.getDato()).append(" ");
+            preOrderRecursivo(actual.getEnlaceIzquierda(), sb);
+            preOrderRecursivo(actual.getEnlaceDerecha(), sb);
+        }
+    }
+
+    // >>> Recursividad 'postOrder': recorrer árbol de la forma 'izquierda' --> 'derecha' --> 'raíz'
+    private void postOrderRecursivo(NodoBinary<T> actual, StringBuilder sb){
+        // -- Caso base --
+        if(actual == null){
+            return;
+
+        // -- Caso recursivo --
+        } else {
+            postOrderRecursivo(actual.getEnlaceIzquierda(), sb);
+            postOrderRecursivo(actual.getEnlaceDerecha(), sb);
+            sb.append(actual.getDato()).append(" ");
         }
     }
 }
