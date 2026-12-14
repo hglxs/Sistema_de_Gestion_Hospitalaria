@@ -1,6 +1,6 @@
 # PROYECTO FINAL • SISTEMA DE GESTIÓN HOSPITALARIA
 ## • Objetivo
-abc
+Desarrollar una aplicación en Java que integre las estructuras de datos estudiadas durante el semestre para administrar las operaciones de un hospital: gestionar el registro de pacientes, las solicitudes de consultas médicas, la atención de urgencias y el historial de consultas realizadas, organizando la información y atendiendo a los pacientes según sus necesidades y prioridad.
 
 ## • Estructura
 ~~~
