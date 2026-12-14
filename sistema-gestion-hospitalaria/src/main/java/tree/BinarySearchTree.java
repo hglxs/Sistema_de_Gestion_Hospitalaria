@@ -107,6 +107,14 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return altura;
     }
 
+    // >>> Buscar(T dato): busca 'dato' en el árbol y retorna el objeto almacenado (o null si no existe)
+    public T buscar(T dato){
+        if(isEmpty() || dato == null){
+            return null;
+        }
+        return buscarRecursivo(raiz, dato);
+    }
+
     // >>> To String(): imprimir el árbol usando el ordenamiento 'inOrder()'
     @Override
     public String toString(){
@@ -366,6 +374,29 @@ public class BinarySearchTree<T extends Comparable<T>> {
             postOrderRecursivo(actual.getEnlaceIzquierda(), sb);
             postOrderRecursivo(actual.getEnlaceDerecha(), sb);
             sb.append(actual.getDato()).append(" ");
+        }
+    }
+
+    // >>> Recursividad 'buscar': localizar y retornar el dato coincidente
+    private T buscarRecursivo(NodoBinary<T> actual, T dato){
+        // -- Caso base --
+        if(actual == null){
+            return null;
+        }
+
+        int comparacion = dato.compareTo(actual.getDato());
+
+        // -- Caso 1: 'dato' coincide con 'actual' --
+        if(comparacion == 0){
+            return actual.getDato();
+
+        // -- Caso 2: 'dato' es mayor que 'actual' --> recorre por la derecha --
+        } else if(comparacion > 0){
+            return buscarRecursivo(actual.getEnlaceDerecha(), dato);
+
+        // -- Caso 3: 'dato' es menor que 'actual' --> recorre por la izquierda --
+        } else {
+            return buscarRecursivo(actual.getEnlaceIzquierda(), dato);
         }
     }
 }
